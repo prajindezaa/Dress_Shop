@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { PRODUCTS } from "@/data/catalog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = "https://sundayfit.in";
+  const base = "https://dressshop-chi.vercel.app";
   const staticRoutes = [
     "",
     "/shop",

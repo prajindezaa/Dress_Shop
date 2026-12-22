@@ -105,7 +105,15 @@ export default function CheckoutPage() {
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    if (!validate()) return;
+    if (items.length === 0) {
+      setStatus("failed");
+      return;
+    }
+    if (!validate()) {
+      const firstErr = document.querySelector("[data-error='true']");
+      firstErr?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
     processOrder();
   };
 

@@ -18,9 +18,14 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://dressshop-chi.vercel.app"),
   title: "Sunday Fit — Sunday comfort, every day.",
   description:
     "Relaxed, well-fitting everyday clothing with a classic look for Indian shoppers. Men's and women's casual wear.",
+  icons: {
+    icon: "/products/Vintage Sunday Fit Sun Logo.png",
+    apple: "/products/Vintage Sunday Fit Sun Logo.png",
+  },
 };
 
 export default function RootLayout({

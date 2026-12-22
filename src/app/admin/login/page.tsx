@@ -58,8 +58,7 @@ export default function AdminLoginPage() {
       }
 
       setSessionCookie(data.session.access_token, data.session.expires_in);
-      router.push("/admin");
-      router.refresh();
+      window.location.href = "/admin";
     } catch {
       setError("Invalid credentials.");
     } finally {
@@ -93,8 +92,7 @@ export default function AdminLoginPage() {
       if (sess.session) {
         setSessionCookie(sess.session.access_token, sess.session.expires_in);
       }
-      router.push("/admin");
-      router.refresh();
+      window.location.href = "/admin";
     } catch {
       setError("Verification failed.");
     } finally {
