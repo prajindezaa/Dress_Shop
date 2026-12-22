@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+:root {
+  --bg-cream: #f5f0e6;
+  --navy-ink: #14213d;
+  --muted-ink: #4a5568;
+  --accent-orange: #d95d24;
+  --border-sand: #e4ddd0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-cream);
+  color: var(--navy-ink);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+/* Admin Design System Tokens */
+.admin-theme {
+  --admin-bg: #F5F6FB;
+  --admin-sidebar: #FFFFFF;
+  --admin-card: #FFFFFF;
+  --admin-hover: #F0F2F9;
+  --admin-border: #E3E6F0;
+  --admin-text: #0F172A;
+  --admin-muted: #5B6478;
+  --admin-disabled: #94A3B8;
+  --admin-accent: #5B4DF0;
+  --admin-accent-hover: #4A3DDB;
+  --admin-accent-soft: rgba(91, 77, 240, 0.10);
+  --admin-accent-2: #2DD4BF;
+  --status-new: #38BDF8;
+  --status-confirmed: #7C6CF6;
+  --status-packed: #F59E0B;
+  --status-shipped: #2DD4BF;
+  --status-delivered: #22C55E;
+  --status-cancelled: #EF4444;
+  --status-returned: #F97316;
+}
+
+@keyframes admin-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.admin-shimmer {
+  background: linear-gradient(90deg, var(--admin-hover) 25%, var(--admin-border) 50%, var(--admin-hover) 75%);
+  background-size: 200% 100%;
+  animation: admin-shimmer 1.4s infinite linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-shimmer {
+    animation: none;
+  }
+}
+
+.admin-theme.dark {
+  --admin-bg: #0B0E14;
+  --admin-sidebar: #0F1420;
+  --admin-card: #151B2B;
+  --admin-hover: #1C2438;
+  --admin-border: #263049;
+  --admin-text: #E8ECF4;
+  --admin-muted: #8B95AB;
+  --admin-disabled: #566078;
+  --admin-accent: #7C6CF6;
+  --admin-accent-hover: #9084F8;
+  --admin-accent-soft: rgba(124, 108, 246, 0.14);
+}

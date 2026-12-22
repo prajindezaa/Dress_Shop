@@ -1,0 +1,15 @@
+{
+  "name": "Sunday Fit Admin",
+  "short_name": "SF Admin",
+  "start_url": "/admin",
+  "display": "standalone",
+  "background_color": "#0B1120",
+  "theme_color": "#14213D",
+  "icons": [
+    {
+      "src": "/products/Vintage Sunday Fit Sun Logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
