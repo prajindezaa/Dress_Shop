@@ -53,12 +53,13 @@ export default function CheckoutPage() {
 
   const validate = (): boolean => {
     const next: FormErrors = {};
+    const cleanPhone = phone.replace(/[\s\-()]/g, "").replace(/^(\+91|91|0)/, "");
     if (name.trim().length < 2) next.name = "Please enter your full name.";
-    if (!/^[6-9]\d{9}$/.test(phone.trim()))
+    if (!/^[6-9]\d{9}$/.test(cleanPhone))
       next.phone = "Enter a valid 10-digit Indian mobile number.";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()))
       next.email = "Enter a valid email address.";
-    if (address.trim().length < 8)
+    if (address.trim().length < 5)
       next.address = "Enter your complete street address.";
     if (city.trim().length < 2) next.city = "Enter your city.";
     if (!/^\d{6}$/.test(pincode.trim()))
@@ -386,6 +387,12 @@ export default function CheckoutPage() {
                       ? "Processing..."
                       : `Place Order · ₹${total.toLocaleString("en-IN")}`}
                   </button>
+
+                  {Object.keys(errors).length > 0 && (
+                    <p className="mt-3 text-center text-xs font-medium text-[#D95D24]">
+                      Please check the highlighted fields above.
+                    </p>
+                  )}
 
                   <p className="mt-4 text-center text-[11px] text-[#4A5568]">
                     Free shipping above ₹999 · 7-day easy returns · Encrypted checkout
